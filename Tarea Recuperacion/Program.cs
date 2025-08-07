@@ -12,14 +12,12 @@ namespace Tarea_Recuperacion
     {
         static void Main(string[] args)
         {
-            
             DatosSistema datos = CargarDatos();
             var socios = datos.Socios;
             var pagos = datos.Pagos;
             var empleados = datos.Empleados;
             var reservas = datos.Reservas;
 
-            
             List<Localidad> localidades = new List<Localidad>
             {
                 new Localidad(1, "General Av Quito",     DateTime.Now.AddYears(-2), true),
@@ -30,35 +28,35 @@ namespace Tarea_Recuperacion
                 new Localidad(6, "Suites",               DateTime.Now.AddYears(-2), true)
             };
 
-            
             List<Actividad> actividades = new List<Actividad>
             {
                 new Actividad { Nombre = "Tour por el estadio",    DescuentoEntrada = 10, EntradaGratisEstadio = true,  AccesoMuseo = false },
-                new Actividad { Nombre = "Acceso completo",         DescuentoEntrada = 25, EntradaGratisEstadio = true,  AccesoMuseo = true  },
+                new Actividad { Nombre = "Acceso completo",        DescuentoEntrada = 25, EntradaGratisEstadio = true,  AccesoMuseo = true  },
                 new Actividad { Nombre = "Visita guiada al museo", DescuentoEntrada = 5,  EntradaGratisEstadio = false, AccesoMuseo = true  }
             };
 
             bool activo = true;
             while (activo)
             {
-               
                 Console.WriteLine("╔════════════════════════════════════════╗");
                 Console.WriteLine("║              MENÚ PRINCIPAL            ║");
                 Console.WriteLine("╠════════════════════════════════════════╣");
-                Console.WriteLine($"║ {"1. Registrar Socio Activo".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"2. Ver Socios Registrados".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"3. Ver Localidades Disponibles".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"4. Registrar Pago Independiente".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"5. Listar Pagos".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"6. Registrar Empleado".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"7. Ver Empleados".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"8. Reservar Entrada al Partido".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"9. Ver Reservas".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"10. Guardar datos".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"11. Cargar datos".PadRight(36)}   ║");
-                Console.WriteLine($"║ {"0. Salir".PadRight(36)}   ║");
+                Console.WriteLine("║ 1. Registrar Socio Activo              ║");
+                Console.WriteLine("║ 2. Ver Socios Registrados              ║");
+                Console.WriteLine("║ 3. Ver Localidades Disponibles         ║");
+                Console.WriteLine("║ 4. Registrar Pago Independiente        ║");
+                Console.WriteLine("║ 5. Listar Pagos                        ║");
+                Console.WriteLine("║ 6. Registrar Empleado                  ║");
+                Console.WriteLine("║ 7. Ver Empleados                       ║");
+                Console.WriteLine("║ 8. Reservar Entrada al Partido         ║");
+                Console.WriteLine("║ 9. Ver Reservas                        ║");
+                Console.WriteLine("║ 10. Registrar nueva localidad          ║");
+                Console.WriteLine("║ 11. Registrar nueva actividad          ║");
+                Console.WriteLine("║ 12. Guardar datos                      ║");
+                Console.WriteLine("║ 13. Cargar datos                       ║");
+                Console.WriteLine("║ 0. Salir                               ║");
                 Console.WriteLine("╚════════════════════════════════════════╝");
-                Console.Write("Seleccione una opción: ");
+
 
                 string opcion = Console.ReadLine();
                 Console.WriteLine();
@@ -68,7 +66,7 @@ namespace Tarea_Recuperacion
                     case "1":
                         SocioActivo nuevoSocio = SocioActivo.CrearSocioDesdeInput();
                         socios.Add(nuevoSocio);
-                        Console.WriteLine("✓ Socio registrado correctamente.");
+                        Console.WriteLine(" Socio registrado correctamente.");
                         break;
 
                     case "2":
@@ -101,7 +99,7 @@ namespace Tarea_Recuperacion
                             pago.Actividad = actPago;
                             pagos.Add(pago);
 
-                            Console.WriteLine($"\n✓ Pago registrado: {locPago.Nombre} + {actPago.Nombre} (dto. {actPago.DescuentoEntrada}%)");
+                            Console.WriteLine($"\nPago registrado: {locPago.Nombre} + {actPago.Nombre} (dto. {actPago.DescuentoEntrada}%)");
                         }
                         else
                         {
@@ -117,7 +115,7 @@ namespace Tarea_Recuperacion
                     case "6":
                         Empleado emp = Empleado.CrearEmpleadoDesdeInput();
                         empleados.Add(emp);
-                        Console.WriteLine("✓ Empleado registrado correctamente.");
+                        Console.WriteLine(" Empleado registrado correctamente.");
                         break;
 
                     case "7":
@@ -129,7 +127,7 @@ namespace Tarea_Recuperacion
                         Reserva res = Reserva.CrearReservaDesdeInput(localidades);
                         reservas.Add(res);
                         pagos.Add(res.PagoReserva);
-                        Console.WriteLine("✓ Reserva registrada correctamente.");
+                        Console.WriteLine(" Reserva registrada correctamente.");
                         break;
 
                     case "9":
@@ -138,22 +136,35 @@ namespace Tarea_Recuperacion
                         break;
 
                     case "10":
+                        Localidad nuevaLoc = CrearLocalidadDesdeInput();
+                        localidades.Add(nuevaLoc);
+                        Console.WriteLine(" Localidad registrada correctamente.");
+                        break;
+
+                    case "11":
+                        Actividad nuevaAct = CrearActividadDesdeInput();
+                        actividades.Add(nuevaAct);
+                        Console.WriteLine("Actividad registrada correctamente.");
+                        break;
+
+                    case "12":
                         datos.Socios = socios;
                         datos.Pagos = pagos;
                         datos.Empleados = empleados;
                         datos.Reservas = reservas;
                         GuardarDatos(datos);
-                        Console.WriteLine("✓ Datos guardados en datos.bin");
+                        Console.WriteLine(" Datos guardados en datos.bin");
                         break;
 
-                    case "11":
+                    case "13":
                         datos = CargarDatos();
                         socios = datos.Socios;
                         pagos = datos.Pagos;
                         empleados = datos.Empleados;
                         reservas = datos.Reservas;
-                        Console.WriteLine("✓ Datos recargados desde datos.bin");
+                        Console.WriteLine(" Datos recargados desde datos.bin");
                         break;
+
 
                     case "0":
                         activo = false;
@@ -184,6 +195,49 @@ namespace Tarea_Recuperacion
             return int.TryParse(Console.ReadLine(), out int sel) && sel >= 1 && sel <= actividades.Count
                 ? actividades[sel - 1]
                 : null;
+        }
+
+        static Localidad CrearLocalidadDesdeInput()
+        {
+            Console.Write("ID: ");
+            int id = int.Parse(Console.ReadLine());
+
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+
+            Console.Write("¿Está activa? (true/false): ");
+            bool activa = bool.Parse(Console.ReadLine());
+
+            var loc = new Localidad(id, nombre, DateTime.Now, activa);
+
+
+            return loc;
+        }
+
+        static Actividad CrearActividadDesdeInput()
+        {
+            Console.Write("Nombre: ");
+            string nombre = Console.ReadLine();
+
+            Console.Write("Descuento en entrada (%): ");
+            int descuento = int.Parse(Console.ReadLine());
+
+            Console.Write("¿Entrada gratis al estadio? (true/false): ");
+            bool estadioGratis = bool.Parse(Console.ReadLine());
+
+            Console.Write("¿Acceso al museo? (true/false): ");
+            bool museo = bool.Parse(Console.ReadLine());
+
+            var act = new Actividad
+            {
+                Nombre = nombre,
+                DescuentoEntrada = descuento,
+                EntradaGratisEstadio = estadioGratis,
+                AccesoMuseo = museo
+            };
+
+
+            return act;
         }
     }
 }
