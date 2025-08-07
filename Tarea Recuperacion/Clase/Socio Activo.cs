@@ -124,4 +124,5 @@ namespace Tarea_Recuperacion.Clase
                    $"Registro: {FechaRegistro.ToShortDateString()} | Activo: {(EstaActivo ? "Sí" : "No")}";
         }
     }
+   
 }
